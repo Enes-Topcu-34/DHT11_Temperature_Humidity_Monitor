@@ -1,127 +1,42 @@
-Devre Bağlantıları ve Açıklaması
+# Devre Bağlantıları
 
-1. Genel Bakış
+## Kullanılan Bileşenler ve Pin Bağlantıları
 
-Bu projede Arduino UNO, DHT11 sıcaklık ve nem sensörü, SH1106 OLED ekran, LED ve buzzer kullanılmıştır.
+- **Arduino UNO:** Ana kontrol kartı.
+- **DHT11 Sensör:**
+  - VCC → 5V
+  - DATA → D3
+  - GND → GND
+- **SH1106 OLED Ekran (128x64):**
+  - VCC → 5V
+  - GND → GND
+  - SDA → A4
+  - SCL → A5
+- **LED:**
+  - Anot (+) → D2
+  - Katot (-) → GND (seri direnç üzerinden)
+- **Buzzer:**
+  - (+) → D12
+  - (-) → GND
 
-DHT11 sensörü ortam sıcaklığını ve nem oranını ölçerken, Arduino UNO bu verileri işleyerek OLED ekrana aktarır. Sıcaklık belirlenen sınır değerini aştığında LED ve buzzer aracılığıyla uyarı sistemi devreye girer.
+## Devre Açıklaması
 
-2. Pin Bağlantıları
+DHT11 sensörü ortam sıcaklığını ve nem oranını ölçerek elde ettiği verileri Arduino UNO'ya iletir.
 
-Bileşen
+Arduino, sensörden aldığı verileri SH1106 OLED ekrana aktararak sıcaklık ve nem değerlerini görüntüler.
 
-Bileşen Pini
+Sıcaklık önceden belirlenen 20°C sınırını aştığında LED ve buzzer devreye girerek görsel ve sesli uyarı oluşturur.
 
-Arduino UNO
+Sıcaklık tekrar sınır değerin altına düştüğünde uyarı sistemi devre dışı kalır.
 
-DHT11
+## Haberleşme
 
-DATA
+- DHT11: Dijital veri iletişimi
+- SH1106 OLED: I2C haberleşmesi
+- LED: Dijital çıkış
+- Buzzer: Dijital çıkış
 
-D3
-
-DHT11
-
-VCC
-
-5V
-
-DHT11
-
-GND
-
-GND
-
-OLED SH1106
-
-SDA
-
-A4
-
-OLED SH1106
-
-SCL
-
-A5
-
-OLED SH1106
-
-VCC
-
-5V
-
-OLED SH1106
-
-GND
-
-GND
-
-LED
-
-Anot (+)
-
-D2
-
-LED
-
-Katot (-)
-
-GND (direnç üzerinden)
-
-Buzzer
-
-(+)
-
-D12
-
-Buzzer
-
-(-)
-
-GND
-
-3. Devre Açıklaması
-
-DHT11 Sıcaklık ve Nem Sensörü
-
-DHT11 sensörü ortam sıcaklığını ve bağıl nem oranını ölçer. Ölçülen veriler DATA pini üzerinden Arduino UNO'ya dijital olarak iletilir.
-
-SH1106 OLED Ekran
-
-OLED ekran, ölçülen sıcaklık ve nem değerlerinin kullanıcıya gösterilmesini sağlar. Arduino UNO ile I2C haberleşme protokolü üzerinden iletişim kurar.
-
-SDA: Veri hattı
-
-SCL: Saat sinyali hattı
-
-LED Uyarı Sistemi
-
-LED, sıcaklık belirlenen eşik değerini aştığında görsel uyarı vermek amacıyla kullanılır. LED'in akımını sınırlamak için uygun bir seri direnç kullanılır.
-
-Buzzer Uyarı Sistemi
-
-Buzzer, sıcaklık sınırının aşılması durumunda sesli uyarı oluşturur. Arduino UNO'nun D12 dijital pini üzerinden kontrol edilir.
-
-4. Çalışma Prensibi
-
-Arduino UNO, DHT11 sensöründen sıcaklık ve nem verilerini okur.
-
-Elde edilen veriler SH1106 OLED ekrana aktarılır.
-
-Arduino, ölçülen sıcaklığı önceden belirlenen eşik değerle karşılaştırır.
-
-Sıcaklık eşik değerini aştığında LED ve buzzer ile kullanıcı uyarılır.
-
-Sıcaklık tekrar belirlenen sınırın altına düştüğünde uyarı sistemi kapatılır.
-
-5. Haberleşme ve Kontrol
-
-DHT11: Dijital veri haberleşmesi
-
-SH1106 OLED: I2C haberleşmesi
-
-LED: Dijital çıkış kontrolü
-
-Buzzer: Dijital çıkış kontrolü
-
-Not: Bağlantı tablosu projede kullanılan pin düzenine göre hazırlanmıştır.
+---
+**Kontrol Kartı:** Arduino UNO  
+**Sıcaklık Sensörü:** DHT11  
+**Ekran:** SH1106 128x64 OLED
