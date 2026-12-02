@@ -21,7 +21,7 @@ LED yanar, sesli uyarıyı geciktirir ve ekranda "SICAK" uyarısı belirir.
 
 ## Nasıl Çalışır?
 1. Arduino açılınca ekranda 3 saniye "SICAKLIK MONİTÖRÜ" yazar.
-2. Her saniye DHT11'den sıcaklık ve nem kalmaz.
+2. Her saniye DHT11'den sıcaklık ve nem verisi alır.
 3. Değerler izleme ve seri monitöre sahiptir.
 4. Sıcaklık 30 °C'ye eşitlenir veya büyükse alarm devreye girer.
 5. Alarm limitini koddaki `TEMP_LIMIT` değerini değiştirerek ayarlayabilirsin.
